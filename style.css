@@ -1,0 +1,89 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(135deg, #edf7f3, #f6eef8);
+    color: #202124;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 24px;
+}
+
+.container{
+    text-align: center;
+    width: min(100%, 420px);
+}
+
+h1{
+    margin-bottom: 16px;
+    font-size: clamp(32px, 8vw, 48px);
+}
+
+.status{
+    font-size: 20px;
+    margin-bottom: 18px;
+    font-weight: bold;
+    min-height: 28px;
+}
+
+.board{
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    justify-content: center;
+    width: min(100%, 330px);
+    margin: 0 auto;
+}
+
+.cell{
+    aspect-ratio: 1;
+    background: white;
+    border: 2px solid #2f3437;
+    border-radius: 8px;
+    color: #202124;
+    font-size: clamp(36px, 12vw, 56px);
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
+}
+
+.cell:hover{
+    background: #f1faf6;
+    transform: translateY(-1px);
+}
+
+.cell:focus-visible,
+.restart:focus-visible{
+    outline: 3px solid #0b8f6a;
+    outline-offset: 3px;
+}
+
+.cell.win{
+    background: #b8efd9;
+    border-color: #0b8f6a;
+}
+
+.restart{
+    margin-top: 22px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #202124;
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.restart:hover{
+    background: #3a3d40;
+}
